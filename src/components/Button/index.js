@@ -1,7 +1,10 @@
-import React from 'react';
+import { ButtonContainer } from "./styles";
 
-export default function  ({value}) {
-  return (
-      <button type="button">{value}</button>
-  );
+const Button = ({label, onclick}) => {
+    return (
+        <ButtonContainer onClick={onclick}>
+            {label}
+        </ButtonContainer>
+    );
 }
+export default Button
