@@ -11,8 +11,10 @@ export const Container = styled.div`
 `
 
 export const Content = styled.div`
-    background-color: #1e1f22;
-    width: 40%;
+    background-color: #252540;
+    border: 10px solid rgba(33, 132, 149, 0.57);
+    border-radius: 20px;
+    width: 30%;
     color: white;
 `
 

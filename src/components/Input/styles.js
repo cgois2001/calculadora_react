@@ -11,6 +11,7 @@ export const InputContainer = styled.div`
         padding: 0 10px;
         background-color: #252540;
         border: none;
+        border-radius: 20px;
         
         display: flex;
         flex-direction: column;

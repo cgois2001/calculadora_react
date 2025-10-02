@@ -1,95 +1,144 @@
 import Button from "./components/Button";
 import Input from "./components/Input";
 
-import { Content, Container, Row, Column } from './styles'
+import {Content, Container, Row} from './styles'
+import { useState } from "react";
 
 const App = ({titulo}) => {
 
-  return (
-    <div className="App">
-        <Container>
-            <Content>
-                <Input />
-                <Row>
-                    <Button label={7}/>
-                    <Button label={8}/>
-                    <Button label={9}/>
-                    <Button label={'+'}/>
-                </Row>
-                <Row>
-                    <Button label={4}/>
-                    <Button label={5}/>
-                    <Button label={6}/>
-                    <Button label={'-'}/>
-                </Row>
-                <Row>
-                    <Button label={1}/>
-                    <Button label={2}/>
-                    <Button label={3}/>
-                    <Button label={'*'}/>
-                </Row>
-                <Row>
-                    <Button label={0}/>
-                    <Button label={'C'}/>
-                    <Button label={'/'}/>
-                </Row>
+    const [currentNumber, setCurrentNumber] = useState('0');
+    const [firstNumber, setFirstNumber] = useState('0');
+    const [operation, setOperation] = useState('');
 
-            </Content>
-        </Container>
+    const handleClear = () => {
+        setCurrentNumber('0')
+        setFirstNumber('')
+        setOperation('')
+    }
 
-        {/*<header className="App-header">*/}
-        {/*    <div className="calculator">*/}
+    const handleBackspace = () => {
+        setCurrentNumber(currentNumber.substring(0, currentNumber.length - 1))
+    }
 
-        {/*        <header id="teste">*/}
-        {/*            <h2>{titulo}</h2>*/}
-        {/*        </header>*/}
+    const handleAddNumber = (number) => {
+        setCurrentNumber(prev => {
+            if(number === '.' && prev.includes('.'))
+                return prev
+            return `${prev === '0' ? '' : prev}${number}`
+        })
+    }
 
-        {/*        <section className="pad">*/}
-        {/*            <input type="text" id="display"/>*/}
+    const handleSum = () => {
+        if(firstNumber === ''){
+            setFirstNumber(String(currentNumber))
+            setCurrentNumber('')
+            setOperation('+')
+            return
+        }
+        const sum = Number(firstNumber) + Number(currentNumber)
+        setCurrentNumber(String(sum))
+        setFirstNumber('')
+        setOperation('')
+    }
 
-        {/*            <div className="painel">*/}
-        {/*                <div className="buttons">*/}
-        {/*                    <div className="btn">*/}
-        {/*                        <Button value='7'/>*/}
-        {/*                        <Button value='4'/>*/}
-        {/*                        <Button value='1'/>*/}
-        {/*                        <Button value='0'/>*/}
-        {/*                    </div>*/}
-        {/*                </div>*/}
-        {/*                <div className="buttons">*/}
-        {/*                    <div className="btn">*/}
-        {/*                        <Button value='8'/>*/}
-        {/*                        <Button value='5'/>*/}
-        {/*                        <Button value='2'/>*/}
-        {/*                        <Button value='.'/>*/}
-        {/*                    </div>*/}
-        {/*                </div>*/}
-        {/*                <div className="buttons">*/}
-        {/*                    <div className="btn">*/}
-        {/*                        <Button value='9'/>*/}
-        {/*                        <Button value='6'/>*/}
-        {/*                        <Button value='3'/>*/}
-        {/*                        <Button value='='/>*/}
-        {/*                    </div>*/}
-        {/*                </div>*/}
-        {/*                <div className="buttons">*/}
-        {/*                    <div className="btn">*/}
-        {/*                        <Button value='+'/>*/}
-        {/*                        <Button value='-'/>*/}
-        {/*                        <Button value='*'/>*/}
-        {/*                        <Button value='/'/>*/}
-        {/*                    </div>*/}
-        {/*                </div>*/}
-        {/*                <div className="buttons delete">*/}
-        {/*                    <div className="btn">*/}
-        {/*                        <Button value='C'/>*/}
-        {/*                    </div>*/}
-        {/*                </div>*/}
-        {/*            </div>*/}
-        {/*        </section>*/}
-        {/*    </div>*/}
-        {/*</header>*/}
-    </div>
-  );
+    const handleSubtract = () => {
+        if(firstNumber === ''){
+            setFirstNumber(String(currentNumber))
+            setCurrentNumber('')
+            setOperation('-')
+            return
+        }
+        const diference = Number(firstNumber) - Number(currentNumber)
+        setCurrentNumber(String(diference))
+        setFirstNumber('')
+        setOperation('')
+    }
+
+    const handleMultiply = () => {
+        if(firstNumber === ''){
+            setFirstNumber(String(currentNumber))
+            setCurrentNumber('')
+            setOperation('*')
+            return
+        }
+        const product = Number(firstNumber) * Number(currentNumber)
+        setCurrentNumber(String(product))
+        setFirstNumber('')
+        setOperation('')
+    }
+
+    const handleDivide = () => {
+        if(firstNumber === ''){
+            setFirstNumber(String(currentNumber))
+            setCurrentNumber('')
+            setOperation('/')
+            return
+        }
+        const quotient = Number(firstNumber) / Number(currentNumber)
+        setCurrentNumber(String(quotient))
+        setFirstNumber('')
+        setOperation('')
+    }
+
+    const handleEquals = () => {
+        if(firstNumber !== '' && operation !== '' && currentNumber !== ''){
+            setFirstNumber(String(currentNumber))
+            setCurrentNumber('')
+            switch (operation) {
+                case '+':
+                    handleSum()
+                    break
+                case '-':
+                    handleSubtract()
+                    break
+                case '*':
+                    handleMultiply()
+                    break
+                case '/':
+                    handleDivide()
+                    break
+                default :
+                    break
+            }
+        }
+    }
+
+    return (
+        <div className="App">
+            <Container>
+                <Content>
+                    <Input value={currentNumber}/>
+                    <Row>
+                        <Button label={'7'} onClick={() => handleAddNumber('7')}/>
+                        <Button label={'8'} onClick={() => handleAddNumber('8')}/>
+                        <Button label={'9'} onClick={() => handleAddNumber('9')}/>
+                        <Button label={'+'} onClick={() => handleSum()}/>
+                    </Row>
+                    <Row>
+                        <Button label={'4'} onClick={() => handleAddNumber('4')}/>
+                        <Button label={'5'} onClick={() => handleAddNumber('5')}/>
+                        <Button label={'6'} onClick={() => handleAddNumber('6')}/>
+                        <Button label={'-'} onClick={() => handleSubtract()}/>
+                    </Row>
+                    <Row>
+                        <Button label={'1'} onClick={() => handleAddNumber('1')}/>
+                        <Button label={'2'} onClick={() => handleAddNumber('2')}/>
+                        <Button label={'3'} onClick={() => handleAddNumber('3')}/>
+                        <Button label={'*'} onClick={() => handleMultiply()}/>
+                    </Row>
+                    <Row>
+                        <Button label={'C'} onClick={() => handleClear()}/>
+                        <Button label={'0'} onClick={() => handleAddNumber('0')}/>
+                        <Button label={'.'} onClick={() => handleAddNumber('.')}/>
+                        <Button label={'/'} onClick={() => handleDivide()}/>
+                    </Row>
+                    <Row>
+                        <Button label={'<'} onClick={() => handleBackspace()}/>
+                        <Button label={'='} onClick={() => handleEquals()}/>
+                    </Row>
+                </Content>
+            </Container>
+        </div>
+    );
 }
 export default App;
